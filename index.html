@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>자원봉사능력개발원 30주년 기록관</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    :root {
+      --bg: #080b11;
+      --bg-2: #0d1320;
+      --surface: rgba(255,255,255,0.06);
+      --surface-2: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.10);
+      --text: #f5f7fb;
+      --muted: rgba(245,247,251,0.62);
+      --muted-2: rgba(245,247,251,0.42);
+      --accent: #a7c7ff;
+      --accent-strong: #ffffff;
+      --shadow: 0 18px 60px rgba(0,0,0,0.28);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max: 1320px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+      background: radial-gradient(circle at 50% 30%, #111827 0%, #05070b 55%, #030406 100%);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .universe {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 50%, #111827 0%, #030406 70%);
+    }
+    .nebula {
+      position: fixed;
+      width: 48vw;
+      height: 48vw;
+      min-width: 320px;
+      min-height: 320px;
+      max-width: 760px;
+      max-height: 760px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.20;
+      top: 12%;
+      left: 58%;
+      background: #38bdf8;
+      z-index: -1;
+      transition: left 1.2s ease, top 1.2s ease, background 1.2s ease, opacity 1.2s ease;
+      pointer-events: none;
+    }
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.8) 0 0.5px, transparent 0.6px),
+        radial-gradient(circle at 80% 30%, rgba(255,255,255,0.6) 0 0.5px, transparent 0.6px),
+        radial-gradient(circle at 40% 80%, rgba(255,255,255,0.6) 0 0.5px, transparent 0.6px);
+      background-size: 180px 180px;
+      z-index: -1;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 96px 0 36px;
+      position: relative;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      width: 100%;
+      align-items: end;
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.84);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      backdrop-filter: blur(12px);
+    }
+    .hero h1 {
+      margin: 16px 0 14px;
+      font-size: clamp(2.4rem, 7vw, 5.8rem);
+      line-height: 0.96;
+      letter-spacing: -0.05em;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary {
+      background: #fff;
+      color: #05070b;
+      font-weight: 700;
+    }
+    .btn.ghost {
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .stat .n {
+      font-size: 1.7rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+    .stat .k {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .story-nav {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+    }
+    .story-nav button {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.6);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    .story-nav button.active,
+    .story-nav button:hover {
+      background: #fff;
+      color: #05070b;
+    }
+
+    .immersive {
+      padding-bottom: 30px;
+    }
+    .scene {
+      height: 92vh;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .scene .year-label {
+      position: absolute;
+      top: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: min(16vw, 180px);
+      font-family: Georgia, 'Times New Roman', serif;
+      letter-spacing: -0.08em;
+      opacity: 0.09;
+      color: #fff;
+      pointer-events: none;
+      user-select: none;
+    }
+    .scene-card {
+      width: min(860px, calc(100% - 24px));
+      padding: 42px 34px;
+      border-radius: 34px;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+    .org-tag {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .scene-card h2 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      line-height: 1.22;
+      letter-spacing: -0.05em;
+      word-break: keep-all;
+    }
+    .scene-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+    .scene-cta {
+      margin-top: 20px;
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      opacity: 0.82;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      margin: 0 0 18px;
+      isolation: isolate;
+    }
+    .topbar::before {
+      content: '';
+      position: absolute;
+      inset: -12px -10px -10px -10px;
+      background: linear-gradient(180deg, rgba(3,4,6,0.99), rgba(3,4,6,0.94));
+      border-radius: 30px;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .topbar::after {
+      content: '';
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      bottom: -22px;
+      height: 22px;
+      background: linear-gradient(180deg, rgba(3,4,6,0.96), rgba(3,4,6,0));
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .topbar-inner {
+      padding: 14px;
+      border-radius: 24px;
+      background: rgba(3,4,6,0.96);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.42);
+      position: relative;
+      z-index: 1000;
+      overflow: hidden;
+    }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .control {
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.09);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      padding: 10px 14px;
+      outline: none;
+    }
+    .control::placeholder { color: rgba(255,255,255,0.45); }
+    .search { min-width: 230px; flex: 1 1 280px; }
+    .group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 0 2px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.86);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+    .chip.active, .chip:hover {
+      background: #fff;
+      color: #05070b;
+      border-color: transparent;
+    }
+
+    .timeline-mask {
+      position: sticky;
+      top: 118px;
+      height: 34px;
+      margin-top: -8px;
+      background: linear-gradient(180deg, rgba(3,4,6,1), rgba(3,4,6,0.88) 40%, rgba(3,4,6,0));
+      z-index: 950;
+      pointer-events: none;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0,1fr);
+      gap: 22px;
+      padding-top: 18px;
+      padding-bottom: 60px;
+      position: relative;
+      z-index: 1;
+      align-items: start;
+    }
+    .rail {
+      position: sticky;
+      top: 150px;
+      z-index: 120;
+      align-self: start;
+      height: fit-content;
+      padding: 16px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .rail h3 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .year-list {
+      display: grid;
+      gap: 6px;
+      max-height: 68vh;
+      overflow: auto;
+      padding-right: 4px;
+    }
+    .year-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      color: rgba(255,255,255,0.84);
+      border: 1px solid transparent;
+      transition: .18s ease;
+    }
+    .year-link:hover, .year-link.active {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.08);
+    }
+    .year-link small { color: var(--muted); }
+
+    
+    .layout main {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .timeline {
+      position: relative;
+      z-index: 1;
+      padding-top: 12px;
+      overflow: visible;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 22px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04));
+    }
+    .year-section {
+      position: relative;
+      padding-left: 68px;
+      margin-bottom: 34px;
+      scroll-margin-top: 170px;
+    }
+    .year-section > h2 {
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(1.4rem, 2vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+    .year-section > h2::before {
+      content: '';
+      position: absolute;
+      left: 15px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 0 7px rgba(255,255,255,0.08);
+    }
+    .year-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    .card {
+      position: relative;
+      z-index: 1;
+      padding: 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.035));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+    }
+    .card:active {
+      transform: translateY(-1px);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,0.16);
+      box-shadow: 0 24px 56px rgba(0,0,0,0.32);
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.045));
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.84);
+    }
+    .tag.category {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+    .card h4 {
+      margin: 0 0 9px;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      letter-spacing: -0.03em;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+    .card-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    .note {
+      font-size: 12px;
+      color: var(--muted-2);
+    }
+    .more {
+      font-size: 13px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.92);
+    }
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 54px 18px 80px;
+      color: var(--muted);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(1,4,8,0.72);
+      backdrop-filter: blur(10px);
+      z-index: 60;
+      padding: 18px;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(780px, 100%);
+      max-height: 88vh;
+      overflow: auto;
+      padding: 26px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(12,18,30,0.96), rgba(8,12,20,0.96));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 26px 80px rgba(0,0,0,0.5);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px;
+    }
+    .modal h3 {
+      margin: 10px 0 12px;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+    }
+    .close {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .modal-body {
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+    .modal-note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.74);
+      font-size: 14px;
+    }
+    .hidden { display: none !important; }
+    .footer {
+      padding: 10px 0 40px;
+      text-align: center;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-inner, .layout {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        position: static;
+      }
+    }
+    @media (max-width: 720px) {
+      .shell { width: min(calc(100% - 18px), var(--max)); }
+      .story-nav {
+        width: calc(100% - 18px);
+        justify-content: center;
+      }
+      .hero {
+        min-height: auto;
+        padding-top: 108px;
+      }
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+      .btn { width: 100%; }
+      .scene {
+        min-height: 560px;
+        height: 84vh;
+      }
+      .scene-card {
+        padding: 28px 18px;
+        border-radius: 24px;
+      }
+      .topbar {
+        top: 0;
+      }
+
+      .topbar::after {
+        bottom: -16px;
+        height: 16px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .timeline::before {
+        left: 14px;
+      }
+      .year-section {
+        padding-left: 42px;
+      }
+      .year-section > h2::before {
+        left: 7px;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .rail {
+        position: static;
+        top: auto;
+      }
+
+    }
+
+    /* === 최종: 전체 연혁 구간 진입 후 고정 UI === */
+    body.timeline-mode .story-nav {
+      position: fixed;
+      top: 20px;
+      z-index: 1300;
+    }
+
+    body.timeline-mode .topbar {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 32px), var(--max));
+      z-index: 1200;
+      margin: 0;
+    }
+
+    body.timeline-mode .topbar-inner {
+      background: rgba(10,16,24,0.66);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+
+    body.timeline-mode .layout {
+      display: block;
+      padding-top: 250px;
+      margin-left: 260px;
+      position: relative;
+    }
+
+    body.timeline-mode .rail {
+      position: fixed;
+      left: max(16px, calc((100vw - var(--max)) / 2));
+      top: 315px;
+      width: 220px;
+      max-height: calc(100vh - 335px);
+      z-index: 1100;
+      overflow: hidden;
+    }
+
+    body.timeline-mode .year-list {
+      max-height: calc(100vh - 405px);
+      overflow-y: auto;
+    }
+
+    body.timeline-mode .timeline-mask {
+      display: none;
+    }
+
+    @media (max-width: 1080px) {
+      body.timeline-mode .layout {
+      display: block;
+      padding-top: 250px;
+      margin-left: 260px;
+      position: relative;
+    }
+
+      body.timeline-mode .rail {
+      position: fixed;
+      left: max(16px, calc((100vw - var(--max)) / 2));
+      top: 315px;
+      width: 220px;
+      max-height: calc(100vh - 335px);
+      z-index: 1100;
+      overflow: hidden;
+    }
+
+      body.timeline-mode .year-list {
+      max-height: calc(100vh - 405px);
+      overflow-y: auto;
+    }
+    }
+
+    @media (max-width: 720px) {
+      body.timeline-mode .topbar {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100% - 32px), var(--max));
+      z-index: 1200;
+      margin: 0;
+    }
+
+      body.timeline-mode .layout {
+      display: block;
+      padding-top: 250px;
+      margin-left: 260px;
+      position: relative;
+    }
+    }
+
+
+    /* === v3: 좌측 네비 잘림 방지 최종 보정 === */
+    @media (min-width: 1081px) {
+      body.timeline-mode .layout {
+        padding-top: 250px !important;
+        margin-left: 260px !important;
+      }
+      body.timeline-mode .rail {
+        position: fixed !important;
+        top: 315px !important;
+        left: max(16px, calc((100vw - var(--max)) / 2)) !important;
+        width: 220px !important;
+        max-height: calc(100vh - 335px) !important;
+        overflow: hidden !important;
+        z-index: 1100 !important;
+      }
+      body.timeline-mode .year-list {
+        max-height: calc(100vh - 405px) !important;
+        overflow-y: auto !important;
+      }
+    }
+
+
+    /* === 모바일 최적화 버전 === */
+    @media (max-width: 720px) {
+      html, body {
+        width: 100%;
+        overflow-x: hidden;
+      }
+
+      .shell {
+        width: min(calc(100% - 20px), var(--max));
+      }
+
+      .story-nav {
+        top: 10px !important;
+        width: calc(100% - 24px);
+        max-width: 420px;
+        padding: 6px;
+        gap: 6px;
+        border-radius: 999px;
+        background: rgba(10,16,24,0.72);
+        z-index: 1400 !important;
+      }
+
+      .story-nav button {
+        flex: 1;
+        padding: 9px 10px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 92px 0 28px !important;
+      }
+
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+        padding: 7px 11px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.1rem, 13vw, 3.5rem);
+        line-height: 1.02;
+        word-break: keep-all;
+      }
+
+      .hero p {
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .hero-stats {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 10px;
+      }
+
+      .stat {
+        padding: 14px;
+        border-radius: 18px;
+      }
+
+      .stat .n {
+        font-size: 1.1rem;
+        line-height: 1.25;
+      }
+
+      .stat .k {
+        font-size: 11px;
+      }
+
+      .scene {
+        min-height: 520px;
+        height: auto;
+        padding: 56px 0;
+      }
+
+      .scene .year-label {
+        top: 14%;
+        font-size: 22vw;
+        opacity: 0.07;
+      }
+
+      .scene-card {
+        width: 100%;
+        padding: 26px 18px;
+        border-radius: 24px;
+      }
+
+      .org-tag {
+        font-size: 10px;
+        letter-spacing: 0.2em;
+      }
+
+      .scene-card h2 {
+        font-size: clamp(1.45rem, 7vw, 2.1rem);
+        line-height: 1.3;
+      }
+
+      .scene-card p {
+        font-size: 14px;
+      }
+
+      body.timeline-mode .topbar,
+      .topbar {
+        position: sticky !important;
+        top: 60px !important;
+        left: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        margin: 0 0 12px !important;
+        z-index: 1200 !important;
+      }
+
+      .topbar::before,
+      .topbar::after {
+        display: none !important;
+      }
+
+      .topbar-inner {
+        padding: 10px !important;
+        border-radius: 20px !important;
+        background: rgba(10,16,24,0.78) !important;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.18) !important;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .search {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .control {
+        width: 100%;
+        min-height: 42px;
+        font-size: 14px;
+      }
+
+      #clearFilters {
+        width: 100%;
+        padding: 11px 14px;
+      }
+
+      .group-title {
+        margin-top: 10px;
+        font-size: 12px;
+      }
+
+      .chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        gap: 7px;
+        scrollbar-width: none;
+      }
+
+      .chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chip {
+        flex: 0 0 auto;
+        padding: 8px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .timeline-mask {
+        display: none !important;
+      }
+
+      body.timeline-mode .layout,
+      .layout {
+        display: block !important;
+        margin-left: 0 !important;
+        padding-top: 10px !important;
+      }
+
+      body.timeline-mode .rail,
+      .rail {
+        position: sticky !important;
+        top: 276px !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 10px !important;
+        border-radius: 18px !important;
+        z-index: 900 !important;
+        margin-bottom: 16px !important;
+        background: rgba(10,16,24,0.76) !important;
+      }
+
+      .rail h3 {
+        display: none;
+      }
+
+      .year-list {
+        display: flex !important;
+        gap: 8px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        max-height: none !important;
+        padding: 0 0 3px !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .year-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .year-link {
+        flex: 0 0 auto;
+        min-width: 74px;
+        justify-content: center;
+        gap: 6px;
+        padding: 9px 11px;
+        border-radius: 999px;
+        font-size: 13px;
+        background: rgba(255,255,255,0.05);
+      }
+
+      .year-link small {
+        font-size: 11px;
+      }
+
+      .timeline {
+        padding-top: 2px !important;
+      }
+
+      .timeline::before {
+        left: 13px !important;
+      }
+
+      .year-section {
+        padding-left: 36px !important;
+        margin-bottom: 28px !important;
+        scroll-margin-top: 340px !important;
+      }
+
+      .year-section > h2 {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+      }
+
+      .year-section > h2::before {
+        left: 6px !important;
+        width: 12px;
+        height: 12px;
+        box-shadow: 0 0 0 6px rgba(255,255,255,0.07);
+      }
+
+      .year-sub {
+        font-size: 11px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+      }
+
+      .card {
+        padding: 15px !important;
+        border-radius: 20px !important;
+      }
+
+      .card h4 {
+        font-size: 1rem;
+      }
+
+      .card p {
+        font-size: 13px;
+        -webkit-line-clamp: 4;
+        line-clamp: 4;
+      }
+
+      .tag {
+        padding: 6px 9px;
+        font-size: 11px;
+      }
+
+      .card-footer {
+        align-items: flex-end;
+      }
+
+      .note {
+        font-size: 11px;
+      }
+
+      .more {
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .modal {
+        padding: 10px;
+        align-items: flex-end;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-height: 86vh;
+        border-radius: 24px 24px 0 0;
+        padding: 20px;
+      }
+
+      .modal h3 {
+        font-size: 1.35rem;
+      }
+
+      .modal-body {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      body.timeline-mode .rail,
+      .rail {
+        top: 306px !important;
+      }
+
+      .year-section {
+        scroll-margin-top: 370px !important;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="universe"></div>
+  <div class="nebula" id="nebula"></div>
+  <div class="grain"></div>
+
+  <nav class="story-nav">
+    <button class="active" data-jump="hero">스토리 보기</button>
+    <button data-jump="timeline-start">전체 연혁 보기</button>
+  </nav>
+
+  <div class="shell">
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">30TH ARCHIVE · STORY + FILTER</span>
+          <h1>30년의 시간을<br>보는 화면과 찾는 화면으로</h1>
+          <p>
+            위에서는 대표 장면을 스크롤로 따라가며 분위기를 느끼고, 아래에서는 검색과 필터로 필요한 기록을 바로 찾을 수 있게 합쳤습니다.
+            첫 번째 시안의 몰입감과 두 번째 시안의 편의성을 한 파일 안에 묶은 절충형 버전입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#immersive">주요 장면 보기</a>
+            <a class="btn ghost" href="#timeline-start">검색 가능한 연혁 보기</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="n">1983–2026</div><div class="k">연혁 범위</div></div>
+          <div class="stat"><div class="n">171</div><div class="k">기록된 사건 수</div></div>
+          <div class="stat"><div class="n">12</div><div class="k">기관/영역 수</div></div>
+          <div class="stat"><div class="n">설립·행사·사업</div><div class="k">분류 체계</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="immersive" id="immersive">
+      
+      <article class="scene" data-org="법인">
+        <div class="year-label">1983</div>
+        <div class="scene-card">
+          <span class="org-tag">법인</span>
+          <h2>선린복지회 분립</h2>
+          <p>현. 선린복지재단</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="법인">
+        <div class="year-label">1987</div>
+        <div class="scene-card">
+          <span class="org-tag">법인</span>
+          <h2>사회복지문제연구소 설립</h2>
+          <p>설립자 윤혜승박사</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="법인">
+        <div class="year-label">1996</div>
+        <div class="scene-card">
+          <span class="org-tag">법인</span>
+          <h2>사단법인 자원봉사능력개발원 설립 (96.5.1)</h2>
+          <p>사무실: 진석타워</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="쪽방">
+        <div class="year-label">2001</div>
+        <div class="scene-card">
+          <span class="org-tag">쪽방</span>
+          <h2>부설 대구쪽방상담소 개소(보건복지부 지정)</h2>
+          <p>2001.2.24</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="기타">
+        <div class="year-label">2004</div>
+        <div class="scene-card">
+          <span class="org-tag">북한이주민지원센터</span>
+          <h2>북한이탈주민후원회 지원사업 선정</h2>
+          <p>2004.3~12</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="기타">
+        <div class="year-label">2009</div>
+        <div class="scene-card">
+          <span class="org-tag">동구자원봉사센터</span>
+          <h2>부설 동구자원봉사센터 &#x27;사단법인 동구자원봉사센터&#x27; 설립 (독립)</h2>
+          <p>부설 동구자원봉사센터 &#x27;사단법인 동구자원봉사센터&#x27; 설립 (독립)</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="법인">
+        <div class="year-label">2013</div>
+        <div class="scene-card">
+          <span class="org-tag">법인</span>
+          <h2>개미산 북까페 오픈식 및 회원만남의날</h2>
+          <p>2013.6.7</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="법인">
+        <div class="year-label">2019</div>
+        <div class="scene-card">
+          <span class="org-tag">법인</span>
+          <h2>대구사회주택세미나 개최</h2>
+          <p>대구사회주택세미나 개최</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="주거">
+        <div class="year-label">2021</div>
+        <div class="scene-card">
+          <span class="org-tag">대구주거복지센터</span>
+          <h2>대구시 위수탁계약</h2>
+          <p>대구시 위수탁계약</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="쪽방">
+        <div class="year-label">2022</div>
+        <div class="scene-card">
+          <span class="org-tag">쪽방</span>
+          <h2>대구시 공영장례 지원 조례 개정활동</h2>
+          <p>대구시 공영장례 지원 조례 개정활동</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+      <article class="scene" data-org="주거">
+        <div class="year-label">2023</div>
+        <div class="scene-card">
+          <span class="org-tag">달서주거복지센터</span>
+          <h2>달청 희망-ON 주거지원 사업 시작</h2>
+          <p>23.1~12</p>
+          <a class="scene-cta" href="#timeline-start">기록 전체로 이어보기 ↓</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="timeline-start">
+      <div class="topbar">
+        <div class="topbar-inner">
+          <div class="filters">
+            <input id="searchInput" class="control search" type="search" placeholder="키워드 검색: 설립, 개소, 쪽방, 도서관..." />
+            <select id="categorySelect" class="control">
+              <option value="all">분류 전체</option>
+              <option value="설립">설립</option>
+              <option value="행사">행사</option>
+              <option value="사업">사업</option>
+            </select>
+            <button id="clearFilters" class="btn ghost">필터 초기화</button>
+          </div>
+          <div class="group-title">기관 필터</div>
+          <div class="chips" id="orgChips">
+            <button class="chip active" data-org="all">전체</button>
+            <button class="chip" data-org="기타">기타</button><button class="chip" data-org="달서주거복지센터">달서주거복지센터</button><button class="chip" data-org="대구주거복지센터">대구주거복지센터</button><button class="chip" data-org="동구자원봉사센터">동구자원봉사센터</button><button class="chip" data-org="만평주민도서관">만평주민도서관</button><button class="chip" data-org="법인">법인</button><button class="chip" data-org="북한이주민지원센터">북한이주민지원센터</button><button class="chip" data-org="이팝">이팝</button><button class="chip" data-org="진료소">진료소</button><button class="chip" data-org="쪽방">쪽방</button><button class="chip" data-org="행복나눔의집">행복나눔의집</button><button class="chip" data-org="희망진료소">희망진료소</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-mask" aria-hidden="true"></div>
+      <div class="layout">
+        <aside class="rail">
+          <h3>연도 네비게이션</h3>
+          <div class="year-list" id="yearList"></div>
+        </aside>
+
+        <main>
+          <div class="timeline" id="timeline"></div>
+          <div class="empty" id="emptyState">
+            <h3>조건에 맞는 기록이 없습니다.</h3>
+            <p>검색어나 필터를 조금 풀어보면 다시 보일 거예요.</p>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <footer class="footer">
+      절충형 시안 · 스토리 스크롤 + 검색/필터형 연혁
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div>
+          <div class="meta" id="modalMeta"></div>
+          <h3 id="modalTitle"></h3>
+        </div>
+        <button class="close" id="closeModal" aria-label="닫기">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-note hidden" id="modalNote"></div>
+    </div>
+  </div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const EVENTS = [{"year": 1983, "date": "1983.01", "period": "1987~1994년", "org": "법인", "title": "선린복지회 분립", "content": "- 선린복지회 분립", "note": "현. 선린복지재단", "category": "사업", "orgGroup": "법인"}, {"year": 1987, "date": "1987.11", "period": "1987~1994년", "org": "법인", "title": "사회복지문제연구소 설립", "content": "- 사회복지문제연구소 설립", "note": "설립자 윤혜승박사", "category": "설립", "orgGroup": "법인"}, {"year": 1988, "date": "1988.01", "period": "1987~1994년", "org": "법인", "title": "부설 대구자원봉사지원센터 설립, 운영", "content": "- 부설 대구자원봉사지원센터 설립, 운영", "note": "~1992.12", "category": "설립", "orgGroup": "법인"}, {"year": 1993, "date": "1993.01", "period": "1987~1994년", "org": "법인", "title": "자원봉사능력지원센터 분립", "content": "- 자원봉사능력지원센터 분립", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 1995, "date": "1995.09", "period": "1995~2002년", "org": "법인", "title": "대구경제활성화 기획단에 '자원봉사능력개발원' 설치 제안", "content": "- 대구경제활성화 기획단에 '자원봉사능력개발원' 설치 제안", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 1996, "date": "1996.05", "period": "1995~2002년", "org": "법인", "title": "사단법인 자원봉사능력개발원 설립 (96.5.1)", "content": "- 사단법인 자원봉사능력개발원 설립 (96.5.1)\n- 1기 이사장 윤혜승박사, 원장 윤욱박사, 부원장 이성록 취임\n- 사)자원봉사능력개발원 개원식, 제1차 자원봉사지도자 아카데미 (96.5.28)", "note": "사무실: 진석타워", "category": "설립", "orgGroup": "법인"}, {"year": 1996, "date": "1996.06", "period": "1995~2002년", "org": "기타", "title": "청소년 자원봉사 순회교육 실시", "content": "- 청소년 자원봉사 순회교육 실시", "note": "1996.6.15", "category": "사업", "orgGroup": "기타"}, {"year": 1996, "date": "1996.07", "period": "1995~2002년", "org": "기타", "title": "제4의 물결 창간호 발행", "content": "- 제4의 물결 창간호 발행", "note": "1996.7~1998.11", "category": "사업", "orgGroup": "기타"}, {"year": 1997, "date": "1997.01", "period": "1995~2002년", "org": "기타", "title": "1가구 1봉사 현장 갖기 시민캠페인", "content": "- 1가구 1봉사 현장 갖기 시민캠페인", "note": "1997.1~3.", "category": "행사", "orgGroup": "기타"}, {"year": 1998, "date": "1998.5", "period": "1995~2002년", "org": "기타", "title": "제 1회 날뫼터청소년 자원봉사학교", "content": "- 제 1회 날뫼터청소년 자원봉사학교", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2000, "date": "2000.05", "period": "1995~2002년", "org": "법인", "title": "2기 이사장 윤욱박사, 원장 한재흥목사 취임", "content": "- 2기 이사장 윤욱박사, 원장 한재흥목사 취임", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2000, "date": "2000.4", "period": "1995~2002년", "org": "기타", "title": "사무실 이전", "content": "- 사무실 이전", "note": "중구 동인2가 62-5 (2층)", "category": "사업", "orgGroup": "기타"}, {"year": 2001, "date": "2001.02", "period": "1995~2002년", "org": "쪽방", "title": "부설 대구쪽방상담소 개소(보건복지부 지정)", "content": "- 부설 대구쪽방상담소 개소(보건복지부 지정)", "note": "2001.2.24", "category": "설립", "orgGroup": "쪽방"}, {"year": 2001, "date": "2001.03", "period": "1995~2002년", "org": "동구자원봉사센터", "title": "부설 동구자원봉사센터 수탁운영", "content": "- 부설 동구자원봉사센터 수탁운영", "note": "~2008.12", "category": "사업", "orgGroup": "기타"}, {"year": 2002, "date": "2002.01", "period": "1995~2002년", "org": "쪽방", "title": "쪽방주민 자활공동체 'ㄷ나눔의집' 운영 (사회복지공동모금회 지원사업)", "content": "- 쪽방주민 자활공동체 'ㄷ나눔의집' 운영 (사회복지공동모금회 지원사업)", "note": "2002.1~12.", "category": "사업", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.03", "period": "1995~2002년", "org": "동구자원봉사센터", "title": "2002 월드컵 성공개최 기원 봄 조성 및 기초질서지키기 사업 진행", "content": "- 2002 월드컵 성공개최 기원 봄 조성 및 기초질서지키기 사업 진행", "note": "2002.3~2002.5", "category": "사업", "orgGroup": "기타"}, {"year": 2002, "date": "2002.04", "period": "1995~2002년", "org": "쪽방", "title": "동대구역 노숙인, 쪽방주민 무료급식 지원", "content": "- 동대구역 노숙인, 쪽방주민 무료급식 지원", "note": "2002.4.26 첫 시작", "category": "사업", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.05", "period": "1995~2002년", "org": "동구자원봉사센터", "title": "1경로당 1어린이집 결연맺기 프로그램", "content": "- 1경로당 1어린이집 결연맺기 프로그램\n- 주민자치센터 활성화를 위한 자원봉사활용", "note": "- 2002.4~2002.12\n- 2002.5~2002.12", "category": "사업", "orgGroup": "기타"}, {"year": 2002, "date": "2002.06", "period": "1995~2002년", "org": "쪽방", "title": "동대구 거리 진료시작 (인의협 연계)", "content": "- 동대구 거리 진료시작 (인의협 연계)", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.07", "period": "1995~2002년", "org": "쪽방", "title": "쪽방상담소 '창간호' 발행", "content": "- 쪽방상담소 '창간호' 발행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.09", "period": "1995~2002년", "org": "쪽방", "title": "쪽방상담소, 노숙인상담지원센터 공동 주최 추석맞이 장기대회", "content": "- 쪽방상담소, 노숙인상담지원센터 공동 주최 추석맞이 장기대회\n- 쪽방주민 명절합동 차례상", "note": "- 2002.9.18\n- 2002.9.20", "category": "행사", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.10", "period": "1995~2002년", "org": "쪽방", "title": "노숙인지원 자원활동가 훈련캠프 참가 (팔공산)", "content": "- 노숙인지원 자원활동가 훈련캠프 참가 (팔공산)", "note": "2002.10.5", "category": "사업", "orgGroup": "쪽방"}, {"year": 2002, "date": "2002.12", "period": "1995~2002년", "org": "법인", "title": "쪽방상담소 첫 송년의밤", "content": "- 쪽방상담소 첫 송년의밤\n- 동구자원봉사대회", "note": "- 2022.12.11\n- 2022.12.21", "category": "행사", "orgGroup": "법인"}, {"year": 2003, "date": "2003.02", "period": "2003~2010년", "org": "쪽방", "title": "대구지역 쪽방주민 전수조사 실시", "content": "- 대구지역 쪽방주민 전수조사 실시", "note": "대구 24개 동사무소 연계", "category": "사업", "orgGroup": "쪽방"}, {"year": 2003, "date": "2003.03", "period": "2003~2010년", "org": "쪽방", "title": "보건복지부 지원 노숙인, 쪽방주민 의료지원 사업 시행", "content": "- 보건복지부 지원 노숙인, 쪽방주민 의료지원 사업 시행\n- 적십자병원 검진차량 이용 건강검진 첫 실시(3/19)\n- 쪽방소식지 '쪽방' 발행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2003, "date": "2003.04", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "자원봉사문화정착을 위한 시민참여 한마당&", "content": "- 자원봉사문화정착을 위한 시민참여 한마당&\n대구하계U대회 성공개최를 위한 캠페인", "note": "2003.4.27", "category": "행사", "orgGroup": "기타"}, {"year": 2003, "date": "2003.04", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "북한이주민지원센터 사업 시작 (북한이주민 정착가이드 프로그램, 남북가족 통합봉사단 운영, 남북통합 토론모임 등)", "content": "- 북한이주민지원센터 사업 시작 (북한이주민 정착가이드 프로그램, 남북가족 통합봉사단 운영, 남북통합 토론모임 등)", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2003, "date": "2003.05", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "인터넷 자원봉사팀 '별을 가꾸는 사람들' 자원봉사 교육 실시", "content": "- 인터넷 자원봉사팀 '별을 가꾸는 사람들' 자원봉사 교육 실시", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2003, "date": "2003.05", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "남북한 가족야유회 (봉무공원)", "content": "- 남북한 가족야유회 (봉무공원)\n- 남북한 가족운동회 (동본리중학교)", "note": "- 2023.5.5\n-2023.6.1", "category": "행사", "orgGroup": "기타"}, {"year": 2003, "date": "2003.06", "period": "2003~2010년", "org": "법인", "title": "사무실 이전 (서구 비산5동 1095-2)", "content": "- 사무실 이전 (서구 비산5동 1095-2)", "note": "2003.6.1", "category": "사업", "orgGroup": "법인"}, {"year": 2003, "date": "2003.06", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "부설 북한이주민지원센터 개소식 및 기념 세미나 개최", "content": "- 부설 북한이주민지원센터 개소식 및 기념 세미나 개최", "note": "삼덕교회 6층\n2003.6.24", "category": "설립", "orgGroup": "기타"}, {"year": 2003, "date": "2003.08", "period": "2003~2010년", "org": "법인", "title": "법인 여름 회원수련회 (01,02년 여름수련회는 직원연수/03년은 회원수련회)", "content": "- 법인 여름 회원수련회 (01,02년 여름수련회는 직원연수/03년은 회원수련회)", "note": "2003.8.16", "category": "행사", "orgGroup": "법인"}, {"year": 2003, "date": "2003.10", "period": "2003~2010년", "org": "쪽방", "title": "제1회 대구쪽방상담소 세미나 개최 '쪽방, 노숙인 의료전달체계의 실태와 개선방안'", "content": "- 제1회 대구쪽방상담소 세미나 개최 '쪽방, 노숙인 의료전달체계의 실태와 개선방안'", "note": "2003.10.17", "category": "행사", "orgGroup": "쪽방"}, {"year": 2004, "date": "2004.03", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "북한이탈주민후원회 지원사업 선정", "content": "- 북한이탈주민후원회 지원사업 선정", "note": "2004.3~12", "category": "사업", "orgGroup": "기타"}, {"year": 2004, "date": "2004.05", "period": "2003~2010년", "org": "진료소", "title": "쪽방, 노숙인 무료진료소 개소 (적십자사 대구병원 6층/이때는 희망진료소x)", "content": "- 쪽방, 노숙인 무료진료소 개소 (적십자사 대구병원 6층/이때는 희망진료소x)", "note": "2004.5.24", "category": "설립", "orgGroup": "쪽방"}, {"year": 2004, "date": "2004.07", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "동구자원봉사센타 재수탁", "content": "- 동구자원봉사센타 재수탁", "note": "2004.7.1", "category": "사업", "orgGroup": "기타"}, {"year": 2004, "date": "2004.07", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "전국 최초 북한이주민 대구도착시점부터 서비스 개입 시작", "content": "- 전국 최초 북한이주민 대구도착시점부터 서비스 개입 시작", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2004, "date": "2004.08", "period": "2003~2010년", "org": "법인", "title": "법인 여름연수회 - 촌놈들의 우주찾기 (무주 구천동)", "content": "- 법인 여름연수회 - 촌놈들의 우주찾기 (무주 구천동)", "note": "2004.8.14~15", "category": "행사", "orgGroup": "법인"}, {"year": 2004, "date": "2004.10", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "북한이주민 한마음 체육대회", "content": "- 북한이주민 한마음 체육대회", "note": "2004.10.2", "category": "행사", "orgGroup": "기타"}, {"year": 2005, "date": "2005.05", "period": "2003~2010년", "org": "법인", "title": "제4기 이사장 남성걸 취임", "content": "- 제4기 이사장 남성걸 취임", "note": "~2008.04.30", "category": "사업", "orgGroup": "법인"}, {"year": 2005, "date": "2005.06", "period": "2003~2010년", "org": "법인", "title": "사무실 이전 (서구 원대3가 1271-6)", "content": "- 사무실 이전 (서구 원대3가 1271-6)", "note": "2005.6.1", "category": "사업", "orgGroup": "법인"}, {"year": 2005, "date": "2005.06", "period": "2003~2010년", "org": "쪽방", "title": "대구쪽방상담소 공동작업장 설치 운영", "content": "- 대구쪽방상담소 공동작업장 설치 운영", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2005, "date": "2005.10", "period": "2003~2010년", "org": "법인", "title": "'가을밤으로의 초대' - 회원, 후원자 초청 사무실 방문의 날 (사무실 이전식+4기 이사회 출범 및 취임식)", "content": "- '가을밤으로의 초대' - 회원, 후원자 초청 사무실 방문의 날 (사무실 이전식+4기 이사회 출범 및 취임식)", "note": "2005.10.27", "category": "설립", "orgGroup": "법인"}, {"year": 2005, "date": "2005.11", "period": "2003~2010년", "org": "쪽방", "title": "쪽방주민 연탄나눔, 김장나눔 등 나눔활동 시작", "content": "- 쪽방주민 연탄나눔, 김장나눔 등 나눔활동 시작", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2006, "date": "2006.03", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "새터민여성 심성치유프로그램 진행 (여성가족부)", "content": "- 새터민여성 심성치유프로그램 진행 (여성가족부)", "note": "2006.3~12", "category": "사업", "orgGroup": "기타"}, {"year": 2006, "date": "2006.05", "period": "2003~2010년", "org": "법인", "title": "법인설립기념일 직원단합대회", "content": "- 법인설립기념일 직원단합대회", "note": "2006.5.1", "category": "설립", "orgGroup": "법인"}, {"year": 2006, "date": "2006.05", "period": "2003~2010년", "org": "쪽방", "title": "제1회 쪽방거주민 초청의 밤 '신나게 놀아보세!' 진행", "content": "- 제1회 쪽방거주민 초청의 밤 '신나게 놀아보세!' 진행", "note": "2006.5.25", "category": "행사", "orgGroup": "쪽방"}, {"year": 2006, "date": "2006.09", "period": "2003~2010년", "org": "법인", "title": "직원 상조회 결성", "content": "- 직원 상조회 결성", "note": "2006.9.28", "category": "사업", "orgGroup": "법인"}, {"year": 2006, "date": "2006.11", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "새터민 전수조사 실시", "content": "- 새터민 전수조사 실시", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2006, "date": "2006.12", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "북한이주민 송년의밤", "content": "- 북한이주민 송년의밤", "note": "2006.12.22", "category": "행사", "orgGroup": "기타"}, {"year": 2007, "date": "2007.01", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "동구자원봉사센터 재수탁", "content": "- 동구자원봉사센터 재수탁", "note": "2007.1~2008.12", "category": "사업", "orgGroup": "기타"}, {"year": 2007, "date": "2007.01", "period": "2003~2010년", "org": "법인", "title": "촌놈들이 일구어가는 복지공동체 소식지 발간(~21호)", "content": "- 촌놈들이 일구어가는 복지공동체 소식지 발간(~21호)", "note": "2007.1~2019.11", "category": "사업", "orgGroup": "법인"}, {"year": 2007, "date": "2007.02", "period": "2003~2010년", "org": "쪽방", "title": "쪽방주민을 위한 재가방문 통합복지 지원프로그램 'Welfare Safety Net'", "content": "- 쪽방주민을 위한 재가방문 통합복지 지원프로그램 'Welfare Safety Net'", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2007, "date": "2007.03", "period": "2003~2010년", "org": "진료소", "title": "쪽방, 노숙인 의료지원사업 평가 및 보고회 개최 (대구적십자병원 지하강당)", "content": "- 쪽방, 노숙인 의료지원사업 평가 및 보고회 개최 (대구적십자병원 지하강당)", "note": "2007.3.23", "category": "사업", "orgGroup": "쪽방"}, {"year": 2007, "date": "2007.06", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "자원봉사 기초교육 및 제1회 웃음프로그램 진행", "content": "- 자원봉사 기초교육 및 제1회 웃음프로그램 진행", "note": "2007.6.23", "category": "사업", "orgGroup": "기타"}, {"year": 2007, "date": "2007.10", "period": "2003~2010년", "org": "쪽방", "title": "대구쪽방상담소 공동작업장 야유회 '문화와 자연의 만남' (경주)", "content": "- 대구쪽방상담소 공동작업장 야유회 '문화와 자연의 만남' (경주)", "note": "2007.10.20", "category": "행사", "orgGroup": "쪽방"}, {"year": 2007, "date": "2007.11", "period": "2003~2010년", "org": "쪽방", "title": "대구지역 쪽방주민 및 노숙인 실태조사 및 정책제안 세미나 개최", "content": "- 대구지역 쪽방주민 및 노숙인 실태조사 및 정책제안 세미나 개최", "note": "", "category": "행사", "orgGroup": "쪽방"}, {"year": 2008, "date": "2008.01", "period": "2003~2010년", "org": "법인", "title": "태안 기름 유출 사고 현장 방문 및 기름띠 제거", "content": "- 태안 기름 유출 사고 현장 방문 및 기름띠 제거", "note": "2008.01.12", "category": "사업", "orgGroup": "법인"}, {"year": 2008, "date": "2008.07", "period": "2003~2010년", "org": "법인", "title": "제5기 이사장 김선 취임", "content": "- 제5기 이사장 김선 취임", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2008, "date": "2008.10", "period": "2003~2010년", "org": "법인", "title": "내-외국인가족 자매결연 사업 실시", "content": "- 내-외국인가족 자매결연 사업 실시", "note": "2008~2011년", "category": "사업", "orgGroup": "법인"}, {"year": 2008, "date": "2008.12", "period": "2003~2010년", "org": "쪽방", "title": "대구쪽방상담소 운영위원회 창립회의", "content": "- 대구쪽방상담소 운영위원회 창립회의", "note": "2008.12.3", "category": "설립", "orgGroup": "쪽방"}, {"year": 2009, "date": "2009.01", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "부설 동구자원봉사센터 '사단법인 동구자원봉사센터' 설립 (독립)", "content": "- 부설 동구자원봉사센터 '사단법인 동구자원봉사센터' 설립 (독립)", "note": "", "category": "설립", "orgGroup": "기타"}, {"year": 2009, "date": "2009.01", "period": "2003~2010년", "org": "법인", "title": "직원 동계연수 '우리가 가야할 길'", "content": "- 직원 동계연수 '우리가 가야할 길'", "note": "", "category": "행사", "orgGroup": "법인"}, {"year": 2009, "date": "2009.01", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "통일부 지정 '북한이탈주민 지역적응센터(대구하나센터) 시범운영기관 선정", "content": "- 통일부 지정 '북한이탈주민 지역적응센터(대구하나센터) 시범운영기관 선정", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2009, "date": "2009.01", "period": "2003~2010년", "org": "쪽방", "title": "대구시 주민자치사업 '쪽방지역 주민통합을 위한 쪽방재생위원 활동'", "content": "- 대구시 주민자치사업 '쪽방지역 주민통합을 위한 쪽방재생위원 활동'", "note": "2009.1~12", "category": "사업", "orgGroup": "쪽방"}, {"year": 2009, "date": "2009.03", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "대구하나센터 개소식", "content": "- 대구하나센터 개소식", "note": "2009.3.30", "category": "설립", "orgGroup": "기타"}, {"year": 2009, "date": "2009.08", "period": "2003~2010년", "org": "만평주민도서관", "title": "지역주민의 문화공간, 소통공간 '만평주민도서관' 개소 (관장 정용태)", "content": "- 지역주민의 문화공간, 소통공간 '만평주민도서관' 개소 (관장 정용태)", "note": "2009.8.18", "category": "설립", "orgGroup": "기타"}, {"year": 2009, "date": "2009.10", "period": "2003~2010년", "org": "법인", "title": "직원 해외 연수(일본)", "content": "- 직원 해외 연수(일본)", "note": "", "category": "행사", "orgGroup": "법인"}, {"year": 2009, "date": "2009.11", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "북한이탈주민 여성, 청소년의 남한사회적응과 지원방안 세미나", "content": "- 북한이탈주민 여성, 청소년의 남한사회적응과 지원방안 세미나", "note": "2009.11.25", "category": "행사", "orgGroup": "기타"}, {"year": 2009, "date": "2009.12", "period": "2003~2010년", "org": "법인", "title": "음악이 있는 송년의 밤", "content": "- 음악이 있는 송년의 밤", "note": "2009.12.28", "category": "행사", "orgGroup": "법인"}, {"year": 2009, "date": "2009.12", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "남북이 함께하는 통일전망대 기행", "content": "- 남북이 함께하는 통일전망대 기행", "note": "2009.12.19~20", "category": "행사", "orgGroup": "기타"}, {"year": 2009, "date": "2009.12", "period": "2003~2010년", "org": "쪽방", "title": "거리에서 죽어간 노숙인 추모제 시행", "content": "- 거리에서 죽어간 노숙인 추모제 시행 \n- 대구지역 쪽방거주인 실태조사보고회 개최", "note": "- 2009.12.22\n- 2009.12.23", "category": "사업", "orgGroup": "쪽방"}, {"year": 2010, "date": "2010.01", "period": "2003~2010년", "org": "만평주민도서관", "title": "독서논술교실 시작", "content": "- 독서논술교실 시작", "note": "2010년 ~", "category": "사업", "orgGroup": "기타"}, {"year": 2010, "date": "2010.02", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "부설 구미북한이주민지원센터 '사단법인 경북이주민센터' 설립", "content": "- 부설 구미북한이주민지원센터 '사단법인 경북이주민센터' 설립", "note": "2010.2.18", "category": "설립", "orgGroup": "기타"}, {"year": 2010, "date": "2010.02", "period": "2003~2010년", "org": "쪽방", "title": "대구쪽방상담소 취업지원사업 실시 (무료직업소개소 등록, 노동부 취업성공패키지 민간위탁운영)", "content": "- 대구쪽방상담소 취업지원사업 실시 (무료직업소개소 등록, 노동부 취업성공패키지 민간위탁운영)", "note": "", "category": "설립", "orgGroup": "쪽방"}, {"year": 2010, "date": "2010.04", "period": "2003~2010년", "org": "동구자원봉사센터", "title": "청소년 해외자원봉사단 (캄보디아) 활동", "content": "- 청소년 해외자원봉사단 (캄보디아) 활동", "note": "2010.4.20~25", "category": "사업", "orgGroup": "기타"}, {"year": 2010, "date": "2010.04", "period": "2003~2010년", "org": "법인", "title": "아카데미 '나눔의 가치를 실현하는 삶과 철학' (이윤구박사)", "content": "- 아카데미 '나눔의 가치를 실현하는 삶과 철학' (이윤구박사)", "note": "2010.4.6", "category": "사업", "orgGroup": "법인"}, {"year": 2010, "date": "2010.04", "period": "2003~2010년", "org": "쪽방", "title": "대구쪽방상담소 무료직업소개소 '새오름고용지원센터' 개소", "content": "- 대구쪽방상담소 무료직업소개소 '새오름고용지원센터' 개소", "note": "2010.4.2", "category": "설립", "orgGroup": "쪽방"}, {"year": 2010, "date": "2010.05", "period": "2003~2010년", "org": "대구주거복지센터", "title": "사회복지공동모금회 중앙회 제안기획사업 '대구주거복지센터 운영' 선정 (3년)", "content": "- 사회복지공동모금회 중앙회 제안기획사업 '대구주거복지센터 운영' 선정 (3년)", "note": "", "category": "사업", "orgGroup": "주거"}, {"year": 2010, "date": "2010.05", "period": "2003~2010년", "org": "법인", "title": "후원의밤", "content": "- 후원의밤", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2010, "date": "2010.05", "period": "2003~2010년", "org": "쪽방", "title": "쪽방어르신 찾아뵙기 및 매입임대주택 입주도우미 활동 진행", "content": "- 쪽방어르신 찾아뵙기 및 매입임대주택 입주도우미 활동 진행", "note": "2010.5~12월", "category": "사업", "orgGroup": "쪽방"}, {"year": 2010, "date": "2010.06", "period": "2003~2010년", "org": "만평주민도서관", "title": "컬러풀 다문화 축제 참여", "content": "- 컬러풀 다문화 축제 참여", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2010, "date": "2010.07", "period": "2003~2010년", "org": "만평주민도서관", "title": "여름방학프로그램 '씨앗학교' 시작", "content": "- 여름방학프로그램 '씨앗학교' 시작", "note": "2010.7~", "category": "사업", "orgGroup": "기타"}, {"year": 2010, "date": "2010.08", "period": "2003~2010년", "org": "법인", "title": "하계 직원연수 '꿈꾸는 자가 주인공이다' (군위)", "content": "- 하계 직원연수 '꿈꾸는 자가 주인공이다' (군위)", "note": "2010.8.6~7", "category": "행사", "orgGroup": "법인"}, {"year": 2010, "date": "2010.08", "period": "2003~2010년", "org": "쪽방", "title": "쪽방주민 자조모임 조직 '희망회' 결성", "content": "- 쪽방주민 자조모임 조직 '희망회' 결성", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2010, "date": "2010.09", "period": "2003~2010년", "org": "법인", "title": "개발원 아카데미 '나눔의 가치를 실현하는 지역사회와 협동조합'", "content": "- 개발원 아카데미 '나눔의 가치를 실현하는 지역사회와 협동조합'", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2010, "date": "2010.09", "period": "2003~2010년", "org": "북한이주민지원센터", "title": "부설 북한이주민지원센터 '사단법인 더 나은 세상을 위한 공감' 설립", "content": "- 부설 북한이주민지원센터 '사단법인 더 나은 세상을 위한 공감' 설립", "note": "", "category": "설립", "orgGroup": "기타"}, {"year": 2010, "date": "2010.10", "period": "2003~2010년", "org": "법인", "title": "제1회 무지개가족운동회 개최", "content": "- 제1회 무지개가족운동회 개최", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2010, "date": "2010.10", "period": "2003~2010년", "org": "법인", "title": "직원 미디어 교육", "content": "- 직원 미디어 교육", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2010, "date": "2010.10", "period": "2003~2010년", "org": "쪽방", "title": "대구지역 쪽방 전수조사 실시", "content": "- 대구지역 쪽방 전수조사 실시\n- 전국 쪽방지역주민 전수조사 실시 및 전국홈리스실태조사 보고회 개최", "note": "- 2010.10.25~11.12\n- 2010.11.15~2011.1.4", "category": "사업", "orgGroup": "쪽방"}, {"year": 2011, "date": "2011.01", "period": "2011~2018년", "org": "법인", "title": "직원 동계연수 '홈리스법안 제정 현황'", "content": "- 직원 동계연수 '홈리스법안 제정 현황'", "note": "", "category": "행사", "orgGroup": "법인"}, {"year": 2011, "date": "2011.02", "period": "2011~2018년", "org": "법인", "title": "제6기 이사장 김영달 취임", "content": "- 제6기 이사장 김영달 취임", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2011, "date": "2011.03", "period": "2011~2018년", "org": "법인", "title": "개발원 아카데미 '자원봉사의 의미와 가치'", "content": "- 개발원 아카데미 '자원봉사의 의미와 가치'", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2011, "date": "2011.03", "period": "2011~2018년", "org": "진료소", "title": "대구쪽방상담소 무료진료소 이전 개소 (광개토병원)", "content": "- 대구쪽방상담소 무료진료소 이전 개소 (광개토병원)", "note": "2011.3.25", "category": "설립", "orgGroup": "쪽방"}, {"year": 2011, "date": "2011.07", "period": "2011~2018년", "org": "쪽방", "title": "폭염대책 쪽방재가방문 봉사단 설명회", "content": "- 폭염대책 쪽방재가방문 봉사단 설명회", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2011, "date": "2011.10", "period": "2011~2018년", "org": "법인", "title": "자원봉사능력개발원 홈페이지 통합 개편", "content": "- 자원봉사능력개발원 홈페이지 통합 개편", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2011, "date": "2011.10", "period": "2011~2018년", "org": "법인", "title": "필리핀 해외연수", "content": "- 필리핀 해외연수", "note": "", "category": "행사", "orgGroup": "법인"}, {"year": 2011, "date": "2011.11", "period": "2011~2018년", "org": "법인", "title": "대성에너지, 사랑의 김장나누기 봉사", "content": "- 대성에너지, 사랑의 김장나누기 봉사", "note": "2011.11.23", "category": "사업", "orgGroup": "법인"}, {"year": 2011, "date": "2011.11", "period": "2011~2018년", "org": "법인", "title": "법인, 쪽방, 도서관 이전개소식", "content": "- 법인, 쪽방, 도서관 이전개소식\n- 밥집 만들기 사업단(이팝나무사업단) '따신밥한그릇' 개업", "note": "서구 평리동 617-7\n2011.11.15", "category": "설립", "orgGroup": "법인"}, {"year": 2011, "date": "2011.12", "period": "2011~2018년", "org": "법인", "title": "법인 15주년 기념 사업보고회 및 송년의밤 - 시간을 모아, 역사를 쓰다", "content": "- 법인 15주년 기념 사업보고회 및 송년의밤 - 시간을 모아, 역사를 쓰다", "note": "2011.12.8", "category": "행사", "orgGroup": "법인"}, {"year": 2012, "date": "2012.01", "period": "2011~2018년", "org": "만평주민도서관", "title": "대구시 최우수도서관 선정 및 시상", "content": "- 대구시 최우수도서관 선정 및 시상", "note": "12.1.20", "category": "사업", "orgGroup": "기타"}, {"year": 2012, "date": "2012.03", "period": "2011~2018년", "org": "만평주민도서관", "title": "꿈다락 토요문화학교 (차오름 프로그램 상상과 창의의 여행) 선정", "content": "- 꿈다락 토요문화학교 (차오름 프로그램 상상과 창의의 여행) 선정", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2012, "date": "2012.03", "period": "2011~2018년", "org": "쪽방", "title": "대성에너지 '쪽방 클린 사업' 진행", "content": "- 대성에너지 '쪽방 클린 사업' 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2012, "date": "2012.07", "period": "2011~2018년", "org": "쪽방", "title": "'희망하우스 1호점' 개소", "content": "- '희망하우스 1호점' 개소", "note": "", "category": "설립", "orgGroup": "쪽방"}, {"year": 2013, "date": "2013.06", "period": "2011~2018년", "org": "법인", "title": "개미산 북까페 오픈식 및 회원만남의날", "content": "- 개미산 북까페 오픈식 및 회원만남의날", "note": "2013.6.7", "category": "사업", "orgGroup": "법인"}, {"year": 2014, "date": "2014.04", "period": "2011~2018년", "org": "쪽방", "title": "삼성-한국해비타트와 함께하는 '쪽방촌 주거환경개선사업' 보고대회", "content": "- 삼성-한국해비타트와 함께하는 '쪽방촌 주거환경개선사업' 보고대회", "note": "2024.4.24", "category": "행사", "orgGroup": "쪽방"}, {"year": 2014, "date": "2014.06", "period": "2011~2018년", "org": "법인", "title": "희망드림센터 개소 + 희망하우스 2호점", "content": "- 희망드림센터 개소 + 희망하우스 2호점", "note": "", "category": "설립", "orgGroup": "법인"}, {"year": 2014, "date": "2014.08", "period": "2011~2018년", "org": "법인", "title": "따신밥한그릇 마을기업 전환 / 따신밥한그릇 개업식 및 주민잔치", "content": "- 따신밥한그릇 마을기업 전환 / 따신밥한그릇 개업식 및 주민잔치", "note": "2014.8.13", "category": "사업", "orgGroup": "법인"}, {"year": 2014, "date": "2014.11", "period": "2011~2018년", "org": "진료소", "title": "노숙인 통합 무료진료소 '대구희망진료소' 개소 (곽병원 별관 2층)", "content": "- 노숙인 통합 무료진료소 '대구희망진료소' 개소 (곽병원 별관 2층)", "note": "2014.11.18", "category": "설립", "orgGroup": "쪽방"}, {"year": 2015, "date": "2015.03", "period": "2011~2018년", "org": "쪽방", "title": "'희망하우스 1호점' 폐쇄", "content": "- '희망하우스 1호점' 폐쇄", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2016, "date": "2016.03", "period": "2011~2018년", "org": "법인", "title": "법인설립 20주년 기념 자원봉사아카데미 진행", "content": "- 법인설립 20주년 기념 자원봉사아카데미 진행", "note": "2016.3~11", "category": "설립", "orgGroup": "법인"}, {"year": 2016, "date": "2016.05", "period": "2011~2018년", "org": "만평주민도서관", "title": "대구마을공동체만들기 사업 '만평, 책이되다'", "content": "- 대구마을공동체만들기 사업 '만평, 책이되다'", "note": "2016.5~11", "category": "사업", "orgGroup": "기타"}, {"year": 2016, "date": "2016.06", "period": "2011~2018년", "org": "법인", "title": "재활용 나눔 옷가게 '소소한나눔가게' 오픈", "content": "- 재활용 나눔 옷가게 '소소한나눔가게' 오픈", "note": "2016~2024년 종료", "category": "사업", "orgGroup": "법인"}, {"year": 2016, "date": "2016.07", "period": "2011~2018년", "org": "쪽방", "title": "쪽방 온누리 건축아카데미 사업", "content": "- 쪽방 온누리 건축아카데미 사업", "note": "개원식 7/27\n사업 8~11월 진행", "category": "사업", "orgGroup": "쪽방"}, {"year": 2016, "date": "2016.11", "period": "2011~2018년", "org": "만평주민도서관", "title": "도서관 확장 이전", "content": "- 도서관 확장 이전", "note": "", "category": "사업", "orgGroup": "기타"}, {"year": 2016, "date": "2016.12", "period": "2011~2018년", "org": "쪽방", "title": "대구쪽방상담소 주최 제1회 홈리스 영화 특별전 '당신의 집은 안녕한가요?'", "content": "- 대구쪽방상담소 주최 제1회 홈리스 영화 특별전 '당신의 집은 안녕한가요?'", "note": "2016.12.17", "category": "사업", "orgGroup": "쪽방"}, {"year": 2017, "date": "2017.01", "period": "2011~2018년", "org": "대구주거복지센터", "title": "대구주거복지센터 대구시 민간위탁 수탁 운영", "content": "- 대구주거복지센터 대구시 민간위탁 수탁 운영", "note": "2017.1 ~ 2018.12\n2019.1 ~ 2020.12\n2021.1 ~ 2022.12", "category": "사업", "orgGroup": "주거"}, {"year": 2017, "date": "2017.01", "period": "2011~2018년", "org": "쪽방", "title": "도시농부학교 '온내땅' 사업", "content": "- 도시농부학교 '온내땅' 사업", "note": "2017.1~12", "category": "사업", "orgGroup": "쪽방"}, {"year": 2017, "date": "2017.06", "period": "2011~2018년", "org": "법인", "title": "대외협력위원회 신설 및 발대식", "content": "- 대외협력위원회 신설 및 발대식", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2017, "date": "2017.07", "period": "2011~2018년", "org": "법인", "title": "제7기 이사장 신경목 취임", "content": "- 제7기 이사장 신경목 취임", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2017, "date": "2017.08", "period": "2011~2018년", "org": "행복나눔의집", "title": "행복나눔의집 개소 (대구시 민간위탁 위수탁 계약)", "content": "- 행복나눔의집 개소 (대구시 민간위탁 위수탁 계약)", "note": "", "category": "설립", "orgGroup": "쪽방"}, {"year": 2017, "date": "2017.10", "period": "2011~2018년", "org": "진료소", "title": "노숙인의료지원사업 경북대학교 병원 업무 협약", "content": "- 노숙인의료지원사업 경북대학교 병원 업무 협약", "note": "2017.10.16", "category": "사업", "orgGroup": "쪽방"}, {"year": 2017, "date": "2017.11", "period": "2011~2018년", "org": "법인", "title": "위풍당당 콘서트 추최 (공감, 경산이주민센터 공동 개최)", "content": "- 위풍당당 콘서트 추최 (공감, 경산이주민센터 공동 개최)", "note": "2017.11.19", "category": "사업", "orgGroup": "법인"}, {"year": 2018, "date": "2018.01", "period": "2011~2018년", "org": "행복나눔의집", "title": "주민 자체 모임 시작 (희망디딤돌-주민모임)", "content": "- 주민 자체 모임 시작 (희망디딤돌-주민모임)", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2018, "date": "2018.04", "period": "2011~2018년", "org": "대구주거복지센터", "title": "사랑의집수리 사업 진행", "content": "- 사랑의집수리 사업 진행", "note": "18~23년도 진행", "category": "사업", "orgGroup": "주거"}, {"year": 2018, "date": "2018.05", "period": "2011~2018년", "org": "법인", "title": "자원봉사아카데미 '시민참여와 선거자원봉사의 의미'", "content": "- 자원봉사아카데미 '시민참여와 선거자원봉사의 의미'", "note": "2018.5.9", "category": "사업", "orgGroup": "법인"}, {"year": 2019, "date": "2019.03", "period": "2019~2026년", "org": "법인", "title": "대구사회주택세미나 개최", "content": "- 대구사회주택세미나 개최", "note": "", "category": "행사", "orgGroup": "법인"}, {"year": 2019, "date": "2019.06", "period": "2019~2026년", "org": "법인", "title": "희망드림센터 5주년 기념식", "content": "- 희망드림센터 5주년 기념식", "note": "2019.6.24", "category": "사업", "orgGroup": "법인"}, {"year": 2019, "date": "2019.09", "period": "2019~2026년", "org": "이팝", "title": "이팝나무사회적협동조합 개소식 (7/23 보건복지부 인가)", "content": "- 이팝나무사회적협동조합 개소식 (7/23 보건복지부 인가)", "note": "2019.9.18", "category": "설립", "orgGroup": "기타"}, {"year": 2019, "date": "2019.12", "period": "2019~2026년", "org": "쪽방", "title": "한국헬프에이지 사업 진행", "content": "- 한국헬프에이지 사업 진행", "note": "헬프에이지 19~22년 10월 사업종료", "category": "사업", "orgGroup": "쪽방"}, {"year": 2020, "date": "2020.02", "period": "2019~2026년", "org": "법인", "title": "코로나19 예방 및 확산방지 집중 업무", "content": "- 코로나19 예방 및 확산방지 집중 업무", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2020, "date": "2020.03", "period": "2019~2026년", "org": "쪽방", "title": "쪽방주민 비대면 모니터링 실태조사 사업", "content": "- 쪽방주민 비대면 모니터링 실태조사 사업", "note": "3.25~4.15", "category": "사업", "orgGroup": "쪽방"}, {"year": 2020, "date": "2020.05", "period": "2019~2026년", "org": "법인", "title": "코로나19 긴급재난 빈곤층 생존권 보장 방안 마련 토론회 진행", "content": "- 코로나19 긴급재난 빈곤층 생존권 보장 방안 마련 토론회 진행", "note": "2020.5.12", "category": "행사", "orgGroup": "법인"}, {"year": 2020, "date": "2020.06", "period": "2019~2026년", "org": "쪽방", "title": "코로나19 정부재난지원 관련 쪽방주민 비대면 모니터링 설문", "content": "- 코로나19 정부재난지원 관련 쪽방주민 비대면 모니터링 설문", "note": "6.1~6.23", "category": "사업", "orgGroup": "쪽방"}, {"year": 2020, "date": "2020.07", "period": "2019~2026년", "org": "법인", "title": "코로나19 백서 발간", "content": "- 코로나19 백서 발간", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2020, "date": "2020.12", "period": "2019~2026년", "org": "법인", "title": "가족친화인증기업 선정", "content": "- 가족친화인증기업 선정", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2021, "date": "2021.01", "period": "2019~2026년", "org": "대구주거복지센터", "title": "대구시 위수탁계약", "content": "- 대구시 위수탁계약", "note": "", "category": "사업", "orgGroup": "주거"}, {"year": 2021, "date": "2021.03", "period": "2019~2026년", "org": "대구주거복지센터", "title": "국토부 비주택 거주자 주거지원사업, 주거취약계층 주거상향지원사업 수행", "content": "- 국토부 비주택 거주자 주거지원사업, 주거취약계층 주거상향지원사업 수행", "note": "", "category": "사업", "orgGroup": "주거"}, {"year": 2021, "date": "2021.03", "period": "2019~2026년", "org": "만평주민도서관", "title": "경단녀들의 사회복귀를 위한 마을아카데미 사업", "content": "- 경단녀들의 사회복귀를 위한 마을아카데미 사업", "note": "21.3~7\n22.4~7", "category": "사업", "orgGroup": "기타"}, {"year": 2021, "date": "2021.03", "period": "2019~2026년", "org": "쪽방", "title": "코로나19 위기대응지원사업, 코로나19 취약계층 지원사업 진행", "content": "- 코로나19 위기대응지원사업, 코로나19 취약계층 지원사업 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2021, "date": "2021.04", "period": "2019~2026년", "org": "달서주거복지센터", "title": "달서주거복지센터 위탁 운영 (달서구청)", "content": "- 달서주거복지센터 위탁 운영 (달서구청)", "note": "21.4.14", "category": "사업", "orgGroup": "주거"}, {"year": 2021, "date": "2021.05", "period": "2019~2026년", "org": "대구주거복지센터", "title": "대구경북지역 비주택거주자 이주정착지원사업 진행", "content": "- 대구경북지역 비주택거주자 이주정착지원사업 진행", "note": "LH공사, 주거복지재단", "category": "사업", "orgGroup": "주거"}, {"year": 2021, "date": "2021.05", "period": "2019~2026년", "org": "쪽방", "title": "보건복지부 자활사업 선정 및 진행", "content": "- 보건복지부 자활사업 선정 및 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2021, "date": "2021.11", "period": "2019~2026년", "org": "쪽방", "title": "위드코로나 지원사업 선정 및 진행", "content": "- 위드코로나 지원사업 선정 및 진행", "note": "대구시", "category": "사업", "orgGroup": "쪽방"}, {"year": 2021, "date": "2021.12", "period": "2019~2026년", "org": "법인", "title": "개발원 아카데미 '공영장례 제도 도입을 위한 토론회'", "content": "- 개발원 아카데미 '공영장례 제도 도입을 위한 토론회'", "note": "21.12.22", "category": "행사", "orgGroup": "법인"}, {"year": 2022, "date": "2022.01", "period": "2019~2026년", "org": "쪽방", "title": "대구시 공영장례 지원 조례 개정활동", "content": "- 대구시 공영장례 지원 조례 개정활동", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2022, "date": "2022.06", "period": "2019~2026년", "org": "쪽방", "title": "한국가스공사 인센티브 제공 맞춤형 일감 및 근로연계프로그램 사업 선정 및 진행", "content": "- 한국가스공사 인센티브 제공 맞춤형 일감 및 근로연계프로그램 사업 선정 및 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2022, "date": "2022.06", "period": "2019~2026년", "org": "행복나눔의집", "title": "북성로 도시재생뉴딜 주민제안 공모사업 선정 및 진행", "content": "- 북성로 도시재생뉴딜 주민제안 공모사업 선정 및 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2022, "date": "2022.07", "period": "2019~2026년", "org": "쪽방", "title": "대구시 폭염대응 냉방용품 지원 사업 선정 및 진행", "content": "- 대구시 폭염대응 냉방용품 지원 사업 선정 및 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2022, "date": "2022.09", "period": "2019~2026년", "org": "대구주거복지센터", "title": "㈜해비치와 함께하는 주거환경개선 사업 진행 및 협약 체결", "content": "- ㈜해비치와 함께하는 주거환경개선 사업 진행 및 협약 체결", "note": "22.9~23.8", "category": "사업", "orgGroup": "주거"}, {"year": 2022, "date": "2022.12", "period": "2019~2026년", "org": "쪽방", "title": "대구지역 비주택거주자 실태조사 보고대회", "content": "- 대구지역 비주택거주자 실태조사 보고대회", "note": "", "category": "행사", "orgGroup": "쪽방"}, {"year": 2022, "date": "2022.12", "period": "2019~2026년", "org": "행복나눔의집", "title": "쪽방주민 업사이클링밴드 '북성로 사운즈업' 공유회", "content": "- 쪽방주민 업사이클링밴드 '북성로 사운즈업' 공유회", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2023, "date": "2023.01", "period": "2019~2026년", "org": "달서주거복지센터", "title": "달청 희망-ON 주거지원 사업 시작", "content": "- 달청 희망-ON 주거지원 사업 시작", "note": "23.1~12", "category": "사업", "orgGroup": "주거"}, {"year": 2023, "date": "2023.03", "period": "2019~2026년", "org": "대구주거복지센터", "title": "대구광역시 주거복지센터 위탁관리운영 용역 수행", "content": "- 대구광역시 주거복지센터 위탁관리운영 용역 수행", "note": "대구시, 대구도시개발공사", "category": "사업", "orgGroup": "주거"}, {"year": 2023, "date": "2023.03", "period": "2019~2026년", "org": "쪽방", "title": "정서지원 걷기모임 '산책아Go' 조직화", "content": "- 정서지원 걷기모임 '산책아Go' 조직화", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2023, "date": "2023.06", "period": "2019~2026년", "org": "쪽방", "title": "대구시 에어컨 전기료 지원사업", "content": "- 대구시 에어컨 전기료 지원사업", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2023, "date": "2023.07", "period": "2019~2026년", "org": "쪽방", "title": "DGB노동조합 '미더운 주주케어 대구쪽방사업' (7~9월)", "content": "- DGB노동조합 '미더운 주주케어 대구쪽방사업' (7~9월)\n- 한국가스공사 노숙인 일자리 창출 및 취업 프로그램 사업\n- 대구시 폭염대응 지원사업", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2023, "date": "2023.12", "period": "2019~2026년", "org": "쪽방", "title": "대구지역 쪽방건물 주거환경 진단조사(대쪽진단) 보고대회", "content": "- 대구지역 쪽방건물 주거환경 진단조사(대쪽진단) 보고대회", "note": "23.12.15", "category": "행사", "orgGroup": "쪽방"}, {"year": 2023, "date": "2023.12", "period": "2019~2026년", "org": "행복나눔의집", "title": "원예수업 '만남의바램' 전시회 개최", "content": "- 원예수업 '만남의바램' 전시회 개최", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2024, "date": "2024.03", "period": "2019~2026년", "org": "법인", "title": "제8기 이사장 박종률 취임", "content": "- 제8기 이사장 박종률 취임", "note": "24.2.26 이취임식", "category": "사업", "orgGroup": "법인"}, {"year": 2024, "date": "2024.06", "period": "2003~2010년", "org": "쪽방", "title": "한국도시연구소 전국쪽방실태조사 설문지 조사 진행", "content": "- 한국도시연구소 전국쪽방실태조사 설문지 조사 진행", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2024, "date": "2024.10", "period": "2019~2026년", "org": "법인", "title": "고베 재일동포 역사 생활 박물관 건립 후원을 위한 사진전 개최", "content": "- 고베 재일동포 역사 생활 박물관 건립 후원을 위한 사진전 개최", "note": "24.10.12~10.17", "category": "사업", "orgGroup": "법인"}, {"year": 2025, "date": "2025.03", "period": "2019~2026년", "org": "법인", "title": "경북 북부 산불피해 구호물품 전달", "content": "- 경북 북부 산불피해 구호물품 전달", "note": "", "category": "사업", "orgGroup": "법인"}, {"year": 2025, "date": "2025.04", "period": "2019~2026년", "org": "쪽방", "title": "쪽방주민과 함께 하는 제주도 올레길 걷기", "content": "- 쪽방주민과 함께 하는 제주도 올레길 걷기", "note": "25.4.9~4.11", "category": "사업", "orgGroup": "쪽방"}, {"year": 2025, "date": "2025.04", "period": "2019~2026년", "org": "희망진료소", "title": "진료소 이전 (행복나눔의집 2층)", "content": "- 진료소 이전 (행복나눔의집 2층)", "note": "", "category": "사업", "orgGroup": "쪽방"}, {"year": 2025, "date": "2025.06", "period": "2019~2026년", "org": "행복나눔의집", "title": "대쪽진단 2차 보고대회 '기후위기 속 대구쪽방, 이대로 괜찮은가' 개최", "content": "- 대쪽진단 2차 보고대회 '기후위기 속 대구쪽방, 이대로 괜찮은가' 개최", "note": "25.6.25", "category": "행사", "orgGroup": "쪽방"}, {"year": 2025, "date": "2025.10", "period": "2019~2026년", "org": "만평주민도서관", "title": "대구마을공동체상 시장상 (우수상) 수상", "content": "- 대구마을공동체상 시장상 (우수상) 수상", "note": "25.10.30", "category": "사업", "orgGroup": "기타"}, {"year": 2025, "date": "2025.11", "period": "2019~2026년", "org": "만평주민도서관", "title": "김양미 작가 북토크 개최", "content": "- 김양미 작가 북토크 개최", "note": "25.11.11", "category": "사업", "orgGroup": "기타"}, {"year": 2026, "date": "2026.01", "period": "2019~2026년", "org": "달서주거복지센터", "title": "주거권 인식향상 사업 시작", "content": "- 주거권 인식향상 사업 시작", "note": "26.1~", "category": "사업", "orgGroup": "주거"}, {"year": 2026, "date": "2026.03", "period": "2019~2026년", "org": "대구주거복지센터", "title": "일상안심공간 조성지원 사업 시작", "content": "- 일상안심공간 조성지원 사업 시작", "note": "26.3~", "category": "사업", "orgGroup": "주거"}, {"year": 2026, "date": "2026.03", "period": "2019~2026년", "org": "법인", "title": "법인 사무처 조직 개편", "content": "- 법인 사무처 조직 개편", "note": "", "category": "사업", "orgGroup": "법인"}];
+    const timelineEl = document.getElementById('timeline');
+    const yearListEl = document.getElementById('yearList');
+    const searchInput = document.getElementById('searchInput');
+    const categorySelect = document.getElementById('categorySelect');
+    const orgChips = document.getElementById('orgChips');
+    const emptyState = document.getElementById('emptyState');
+    const clearFiltersBtn = document.getElementById('clearFilters');
+
+    const modal = document.getElementById('modal');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalNote = document.getElementById('modalNote');
+    const closeModal = document.getElementById('closeModal');
+    const nebula = document.getElementById('nebula');
+
+    let activeOrg = 'all';
+    let activeCategory = 'all';
+    let activeSearch = '';
+
+    function escapeHtml(str='') {
+      return (str ?? '').toString()
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
+
+    function normalize(text) {
+      return (text || '').toString().toLowerCase().replace(/\s+/g, '');
+    }
+
+    function filteredEvents() {
+      return EVENTS.filter(item => {
+        const orgMatch = activeOrg === 'all' || item.org === activeOrg;
+        const catMatch = activeCategory === 'all' || item.category === activeCategory;
+        const searchBase = [item.title, item.content, item.note, item.org, item.date, item.period].join(' ');
+        const searchMatch = !activeSearch || normalize(searchBase).includes(normalize(activeSearch));
+        return orgMatch && catMatch && searchMatch;
+      });
+    }
+
+    function buildYearNav(events) {
+      const years = [...new Set(events.map(e => e.year).filter(Boolean))];
+      yearListEl.innerHTML = years.map(year => `
+        <a class="year-link" href="#year-${year}">
+          <span>${year}</span>
+          <small>${events.filter(e => e.year === year).length}건</small>
+        </a>
+      `).join('');
+      activateYearObserver();
+    }
+
+    function renderTimeline() {
+      const data = filteredEvents().sort((a, b) => {
+        if ((a.year || 0) !== (b.year || 0)) return (a.year || 0) - (b.year || 0);
+        return (a.date || '').localeCompare(b.date || '');
+      });
+
+      if (!data.length) {
+        timelineEl.innerHTML = '';
+        emptyState.style.display = 'block';
+        buildYearNav([]);
+        return;
+      }
+
+      emptyState.style.display = 'block' === 'none' ? 'none' : 'none';
+      const grouped = data.reduce((acc, item) => {
+        const y = item.year || '기타';
+        acc[y] = acc[y] || [];
+        acc[y].push(item);
+        return acc;
+      }, {});
+
+      timelineEl.innerHTML = Object.entries(grouped).map(([year, items]) => {
+        const periodSet = [...new Set(items.map(i => i.period).filter(Boolean))];
+        const periodText = periodSet.length ? periodSet[0] : '';
+        return `
+          <section class="year-section" id="year-${year}">
+            <h2>${year} <span class="year-sub">${escapeHtml(periodText)}</span></h2>
+            <div class="cards">
+              ${items.map(item => `
+                <article class="card" data-index="${EVENTS.indexOf(item)}" tabindex="0">
+                  <div class="meta">
+                    <span class="tag">${escapeHtml(item.date || String(item.year || '기록'))}</span>
+                    <span class="tag">${escapeHtml(item.org || '기타')}</span>
+                    <span class="tag category">${escapeHtml(item.category || '사업')}</span>
+                  </div>
+                  <h4>${escapeHtml(item.title)}</h4>
+                  <p>${escapeHtml((item.content || '').replace(/^[-•]\s*/, ''))}</p>
+                  <div class="card-footer">
+                    <span class="note">${item.note ? escapeHtml(item.note) : '&nbsp;'}</span>
+                    <span class="more">기록 펼치기 →</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      buildYearNav(data);
+      bindCards();
+    }
+
+    function bindCards() {
+      timelineEl.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openModal(Number(card.dataset.index)));
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(Number(card.dataset.index));
+          }
+        });
+      });
+    }
+
+    function openModal(index) {
+      const item = EVENTS[index];
+      if (!item) return;
+      modalMeta.innerHTML = `
+        <span class="tag">${escapeHtml(item.date || String(item.year || '기록'))}</span>
+        <span class="tag">${escapeHtml(item.org || '기타')}</span>
+        <span class="tag category">${escapeHtml(item.category || '사업')}</span>
+      `;
+      modalTitle.textContent = item.title || '';
+      modalBody.textContent = (item.content || '').replace(/^[-•]\s*/, '');
+      if (item.note) {
+        modalNote.textContent = item.note;
+        modalNote.classList.remove('hidden');
+      } else {
+        modalNote.textContent = '';
+        modalNote.classList.add('hidden');
+      }
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFn() {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function activateYearObserver() {
+      const links = [...yearListEl.querySelectorAll('.year-link')];
+      const sections = links
+        .map(link => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            links.forEach(link => link.classList.remove('active'));
+            const active = yearListEl.querySelector(`a[href="#${entry.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sections.forEach(sec => observer.observe(sec));
+    }
+
+    function bindFilters() {
+      searchInput.addEventListener('input', e => {
+        activeSearch = e.target.value.trim();
+        renderTimeline();
+      });
+
+      categorySelect.addEventListener('change', e => {
+        activeCategory = e.target.value;
+        renderTimeline();
+      });
+
+      orgChips.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeOrg = chip.dataset.org;
+          orgChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          renderTimeline();
+        });
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        activeOrg = 'all';
+        activeCategory = 'all';
+        activeSearch = '';
+        searchInput.value = '';
+        categorySelect.value = 'all';
+        orgChips.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        orgChips.querySelector('.chip[data-org="all"]').classList.add('active');
+        renderTimeline();
+      });
+    }
+
+    function updateNebula(org, index) {
+      const colors = { '법인': '#53b8ff', '쪽방': '#ff9854', '주거': '#7ce6a2', '기타': '#b39aff' };
+      nebula.style.background = colors[org] || '#53b8ff';
+      nebula.style.left = index % 2 === 0 ? '12%' : '58%';
+      nebula.style.top = index % 2 === 0 ? '12%' : '42%';
+      nebula.style.opacity = 0.22;
+    }
+
+    function initStoryScenes() {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+
+      gsap.utils.toArray('.scene').forEach((scene, i) => {
+        const card = scene.querySelector('.scene-card');
+        const year = scene.querySelector('.year-label');
+        gsap.fromTo(card,
+          { opacity: 0, y: 50, filter: 'blur(10px)' },
+          {
+            opacity: 1, y: 0, filter: 'blur(0px)', duration: 1,
+            scrollTrigger: {
+              trigger: scene,
+              start: 'top center',
+              end: 'bottom center',
+              toggleActions: 'play reverse play reverse'
+            }
+          }
+        );
+        gsap.fromTo(year,
+          { opacity: 0.02, scale: 0.96 },
+          {
+            opacity: 0.09, scale: 1, duration: 1,
+            scrollTrigger: {
+              trigger: scene,
+              start: 'top center',
+              end: 'bottom center',
+              scrub: true
+            }
+          }
+        );
+        ScrollTrigger.create({
+          trigger: scene,
+          start: 'top center',
+          onEnter: () => updateNebula(scene.dataset.org, i),
+          onEnterBack: () => updateNebula(scene.dataset.org, i)
+        });
+      });
+    }
+
+
+    function initTimelineModeObserver() {
+      const target = document.getElementById('timeline-start');
+      if (!target) return;
+
+      const setMode = () => {
+        const rect = target.getBoundingClientRect();
+        if (rect.top <= 98) {
+          document.body.classList.add('timeline-mode');
+        } else {
+          document.body.classList.remove('timeline-mode');
+        }
+      };
+
+      window.addEventListener('scroll', setMode, { passive: true });
+      window.addEventListener('resize', setMode);
+      setMode();
+    }
+
+    document.querySelectorAll('.story-nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.story-nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.jump).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    closeModal.addEventListener('click', closeModalFn);
+    modal.addEventListener('click', e => {
+      if (e.target === modal) closeModalFn();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModalFn();
+    });
+
+    bindFilters();
+    renderTimeline();
+    initStoryScenes();
+    initTimelineModeObserver();
+  </script>
+</body>
+</html>
